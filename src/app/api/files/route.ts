@@ -85,6 +85,16 @@ export async function GET(request: NextRequest) {
   try {
     await connectToDatabase();
 
+    // folderId comes from the URL (/notes/files/:folderId) and may be malformed;
+    // nothing can match it, so return an empty list instead of a 500.
+    if (!search && folderId && folderId !== "null" && !mongoose.Types.ObjectId.isValid(folderId)) {
+      return NextResponse.json({
+        success: true,
+        data: [],
+        pagination: { page, limit, total: 0, totalPages: 0 },
+      });
+    }
+
     let query: any = {};
     if (search) {
       // Search matches title, subject, or uploader

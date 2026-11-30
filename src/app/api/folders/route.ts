@@ -142,6 +142,18 @@ export async function GET(request: NextRequest) {
   try {
     await connectToDatabase();
 
+    // Folder ids now come from the URL (/notes/files/:folderId), so they can be
+    // mistyped or stale. A malformed ObjectId can't match anything: answer with
+    // an empty directory instead of letting `new ObjectId()` throw a 500.
+    if (!search && parentId && parentId !== "null" && !mongoose.Types.ObjectId.isValid(parentId)) {
+      return NextResponse.json({
+        success: true,
+        data: [],
+        breadcrumbs: [],
+        pagination: { page, limit, total: 0, totalPages: 0 },
+      });
+    }
+
     let query: any = {};
     if (search) {
       query.name = { $regex: search, $options: "i" };
