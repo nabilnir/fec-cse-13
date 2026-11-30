@@ -1404,7 +1404,11 @@ export default function NotesShell({ children }: { children?: React.ReactNode })
               chosen from the URL below. Kept so the layout contract holds. */}
           {children}
 
-          <AnimatePresence mode="wait">
+          {/* Views are keyed by route and animate in on mount. Deliberately NOT
+              wrapped in <AnimatePresence mode="wait">: with routing, the view
+              can change mid-animation (e.g. Back right after a reload), and
+              framer-motion then keeps the old view mounted forever. */}
+          <>
             
             {/* ================= VIEW: DASHBOARD ================= */}
             {activeTab === "dashboard" && (
@@ -2535,7 +2539,7 @@ export default function NotesShell({ children }: { children?: React.ReactNode })
               </motion.div>
             )}
 
-          </AnimatePresence>
+          </>
         </div>
       </main>
 
