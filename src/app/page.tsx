@@ -681,8 +681,8 @@ export default function LandingPage() {
                   Students Hub
                 </span>
                 <div className="flex flex-col gap-2.5 text-xs text-teal-200/60">
-                  <Link href="/notes?type=notes" className="hover:text-accent transition-colors">Download Lecture Notes</Link>
-                  <Link href="/notes?type=questions" className="hover:text-accent transition-colors">Past Semester Questions</Link>
+                  <Link href="/notes/files?type=notes" className="hover:text-accent transition-colors">Download Lecture Notes</Link>
+                  <Link href="/notes/files?type=questions" className="hover:text-accent transition-colors">Past Semester Questions</Link>
                   <Link href="/notes" className="hover:text-accent transition-colors">Student Contribution Portal</Link>
                   <Link href="#campus-life" className="hover:text-accent transition-colors">Welfare Services</Link>
                 </div>
